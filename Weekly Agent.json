@@ -1,0 +1,72 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 \{\
+  "name": "Weekly AI Agent",\
+  "nodes": [\
+    \{\
+      "parameters": \{\
+        "cronExpression": "0 17 * * 5"\
+      \},\
+      "type": "n8n-nodes-base.cron",\
+      "typeVersion": 1,\
+      "position": [240, 300],\
+      "id": "cron",\
+      "name": "Friday 5PM"\
+    \},\
+    \{\
+      "parameters": \{\
+        "operation": "getAll",\
+        "returnAll": true\
+      \},\
+      "type": "n8n-nodes-base.postgres",\
+      "typeVersion": 2,\
+      "position": [460, 300],\
+      "id": "get_progress",\
+      "name": "Get Progress"\
+    \},\
+    \{\
+      "parameters": \{\
+        "agent": "react",\
+        "modelId": "gpt-4o-mini",\
+        "memory": true,\
+        "tools": [\
+          \{\
+            "name": "get_progress",\
+            "description": "Get hire progress",\
+            "inputSchema": \{\}\
+          \}\
+        ],\
+        "prompt": "You are an onboarding mentor. Use get_progress tool. Summarize week, detect gaps, suggest fix. Be encouraging."\
+      \},\
+      "type": "@n8n/n8n-nodes-langchain.agent",\
+      "typeVersion": 1,\
+      "position": [680, 300],\
+      "id": "ai_agent",\
+      "name": "AI Agent: Weekly Check"\
+    \},\
+    \{\
+      "parameters": \{\
+        "channel": "direct",\
+        "userId": "=\{\{ $json.user_id \}\}",\
+        "text": "\{\{ $json.output \}\}"\
+      \},\
+      "type": "n8n-nodes-base.microsoftTeams",\
+      "typeVersion": 1,\
+      "position": [900, 300],\
+      "id": "send",\
+      "name": "Send Summary"\
+    \}\
+  ],\
+  "connections": \{\
+    "Friday 5PM": \{ "main": [[\{ "node": "Get Progress", "type": "main" \}]] \},\
+    "Get Progress": \{ "main": [[\{ "node": "AI Agent: Weekly Check", "type": "main" \}]] \},\
+    "AI Agent: Weekly Check": \{ "main": [[\{ "node": "Send Summary", "type": "main" \}]] \}\
+  \},\
+  "active": false,\
+  "id": "onboard_03"\
+\}}
