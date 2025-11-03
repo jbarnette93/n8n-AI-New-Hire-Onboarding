@@ -1,4 +1,4 @@
-# OnboardAI – AI Mentor for New Hires
+# OnboardAI Coach – AI Mentor for New Hires
 
 An **AI-powered 30-day onboarding agent** that:
 - Generates a **personalized learning plan** when a new hire starts
